@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#77A7EF</color>
+    <color name="colorPrimaryDark">#498AEA</color>
+    <color name="colorSecondary">#FEEAA5</color>
+    <color name="colorPrimaryText">#757575</color>
+    <color name="colorSecondaryText">#9d9d9d</color>
+    <color name="colorButtonSaveImages">#81C784</color>
+    <color name="colorButtonEditImage">#FFB74D</color>
+    <color name="colorBlack">#000000</color>
+    <color name="colorAccent">#FDBE3B</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorSearchIcon">#DBDBDB</color>
+    <color name="colorTextHint">#7B7B7B</color>
+    <color name="colorIcons">#A4A4A4</color>
+    <color name="colorDefaultNoteColor">#333333</color>
+    <color name="color2">#FDBE3B</color>
+    <color name="color3">#FF4842</color>
+    <color name="color4">#3A52FC</color>
+    <color name="color5">#000000</color>
+    <color name="colorDelete">#FF4842</color>
+    <color name="colorSearchBackground">#333333</color>
+    <color name="colorTextIcons">#FFFFFF</color>
+    <color name="colorBackgroundIcon">#bdbdbd</color>
+    <color name="primary_text">#FF000000</color>
+    <color name="secondary_text">#bdbdbd</color>
+    <color name="input_background">#e0e0e0</color>
+    <color name="icon_background">#bdbdbd</color>
+    <color name="background_dialog">#FCFCF4</color>
+    <color name="background_dialog1">#FDFBF2</color>
+    <color name="primary">#1a237e</color>
+    <color name="primary_dark">#283593</color>
+    <color name="fade_end">#141A31</color>
+    //Material Design 3
+    <color name="bc_primary_color">#E9E6D1</color>
+    <color name="background_bottom_navigation">#FFFCF3</color>
+    <color name="background_on_bottom_navigation">#E6E4C0</color>
+    <color name="color_item">#FFFCF3</color>
+    <color name="color_fab">#AEF0D6</color>
+    <color name="background_button">#F4F0E8</color>
+
+    //page
+    <color name="backgroundPage">#F6F2EE</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="error">#e00032</color>
+
+    //smooth bottom bar
+    <color name="bottom_bar_indicator_color">#D4F5FA</color>
+    <color name="bottom_bar_icon_tint">#CFD0E2</color>
+    <color name="bottom_bar_icon_tint_active">#35B7CF</color>
+    <color name="bottom_bar_icon_text_color">#35B7CF</color>
+    <color name="background">#F8FCFD</color>
+    <color name="primary_label">#212121</color>
+    <color name="secondary_label">#757575</color>
+    <color name="search_background">#F3F6FB</color>
+    <color name="favorite_background">#FF7173</color>
+    <color name="colorGreen">#FF32CD32</color>
+
+    <color name="colorTextOther">#FAD303</color>
+    <!-- Light -->
+    <color name="blue500">#0540F2</color>
+    <color name="blue800">#001CCF</color>
+    <color name="yellow700">#F3B711</color>
+    <!-- Dark -->
+    <color name="blue300">#6F7EF9</color>
+    <color name="blue400">#4860F7</color>
+    <color name="yellow400">#F6E547</color>
+
+    <!-- Logo -->
+    <color name="yellow_logo">@color/yellow700</color>
+    <color name="blue_logo">@color/blue500</color>
+
+    <!-- Status bar -->
+    <color name="black30">#4D000000</color>
+    <color name="colorEdit">#0097FB</color>
+    <color name="colorPink">#F275A5</color>
+
+</resources>

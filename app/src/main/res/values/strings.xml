@@ -1,0 +1,76 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">Canteen</string>
+    <string name="welcome_back" translatable="false">Welcome Back!</string>
+    <string name="login_to_continue" translatable="false">Login to continue</string>
+    <string name="email">Email</string>
+    <string name="create_new_account">Create New Account</string>
+    <string name="sign_in">Sign In</string>
+    <string name="add_image">Add Photo</string>
+    <string name="name">Username</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="sign_up" translatable="false">Sign Up</string>
+    <string name="alert_title" translatable="false">Notice</string>
+    <string name="cancel">Cancel</string>
+    <string name="sure">Confirm</string>
+    <string name="text_message_logout">Are you sure you want to log out?</string>
+    <string name="canteen_profile">Canteen Warehouse Management System</string>
+    <string name="home" translatable="false">Home</string>
+    <string name="orders" translatable="false">Orders</string>
+    <string name="profile" translatable="false">Profile</string>
+    <string name="favorites" translatable="false">Favorites</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
+    <string name="search">Search</string>
+    <!--    <string name="select_user">Select User</string>-->
+    <!--    <string name="type_a_message">Type a message</string>-->
+
+    <string name="notifications">Notifications</string>
+    <string name="collection">Collection</string>
+    <string name="inbox">Inbox</string>
+    <string name="settings" translatable="false">Settings</string>
+    <string name="support">Support</string>
+    <string name="about_us" translatable="false">About Us</string>
+    <string name="nick_name" translatable="false">Nick name</string>
+    <string name="verified">Verified</string>
+    <string name="user">User</string>
+    <string name="title">Title</string>
+    <string name="read_more" translatable="false">More</string>
+    <string name="read_less" translatable="false">Less</string>
+    <string name="share">Share</string>
+    <string name="add_cart" translatable="false">Add to Cart</string>
+    <string name="cart" translatable="false">Cart</string>
+    <string name="show_less" translatable="false">Show less</string>
+    <string name="show_more" translatable="false">Show more</string>
+    <string name="order" translatable="false">Order</string>
+    <string name="profile_error">Failed to get profile</string>
+    <string name="phone" translatable="false">Phone Number</string>
+    <string name="chat" translatable="false">Chat</string>
+    <string name="role" translatable="false">Role</string>
+    <string name="select_user">Select User</string>
+    <string name="type_message">Send Message</string>
+    <string name="delete">Delete</string>
+    <string name="less_authority">Insufficient permissions</string>
+    <string name="success_delete">Deleted successfully</string>
+    <string name="add_goods">Add Item</string>
+    <string name="add">Add</string>
+    <string name="goods_name">Product Name</string>
+    <string name="goods_price">Price</string>
+    <string name="goods_place">Origin</string>
+    <string name="goods_content">Description</string>
+    <string name="goods_number">Quantity</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="permission_less">Insufficient permissions!</string>
+    <string name="upload_success" translatable="false">Added successfully</string>
+    <string name="upload_failed" translatable="false">Failed to add</string>
+    <string name="goods_category">Category</string>
+    <string name="update">Update</string>
+    <string name="update_goods_details">Update Item Details</string>
+    <string name="success">Success</string>
+    <string name="failed">Failed</string>
+    <string name="user_list">User List</string>
+    <string name="delete_conversation">Are you sure you want to delete this conversation?</string>
+    <string name="delete_user">Are you sure you want to delete this user?</string>
+
+</resources>

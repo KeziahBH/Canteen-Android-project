@@ -1,0 +1,19 @@
+# API keys and secrets
+local.properties
+secrets.properties
+.env
+.env.*
+*.jks
+*.keystore
+
+# Android generated files
+.gradle/
+.idea/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+*.apk
+*.aab
