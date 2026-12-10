@@ -39,9 +39,6 @@ class JWebSocketClientService : LifecycleService() {
         return JWebSocketClientBinder()
     }
 
-    /**
-     * 初始化websocket连接
-     */
     private fun initSocketClient() {
         val uri = URI.create(
             Constants.WEBSCOCKET_URI + applicationContext.getPreferenceManager().getString(
@@ -50,7 +47,7 @@ class JWebSocketClientService : LifecycleService() {
         )
         client = object : JWebSocketClient(uri) {
             //创建
-            override fun onMessage(message: String?) {//接收聊天信息 监听
+            override fun onMessage(message: String?) {
                 val chat = Gson().fromJson(message, Chat::class.java)
                 _chatMessage.postValue(chat)
             }
@@ -65,21 +62,21 @@ class JWebSocketClientService : LifecycleService() {
 
     }
 
-    fun connectWebSocket() {//退出账号重新连接
+    fun connectWebSocket() {
         if (client == null) {
-            initSocketClient()//重新连接
+            initSocketClient()
             return
         }
         client?.let {
             if (it.isClosed) {
-                initSocketClient()//重新连接
+                initSocketClient()
             }
         }
 
     }
 
     /**
-     * 发送消息
+     *
      *
      * @param msg
      */
@@ -93,9 +90,7 @@ class JWebSocketClientService : LifecycleService() {
 
     }
 
-    /**
-     * 断开连接
-     */
+
     fun closeConnect() {
         client?.close()
     }

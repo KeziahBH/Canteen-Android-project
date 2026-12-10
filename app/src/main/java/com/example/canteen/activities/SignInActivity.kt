@@ -82,6 +82,7 @@ class SignInActivity : AppCompatActivity() {
                 preferenceManager.putString(Constants.KEY_NAME, user.name)
                 preferenceManager.putString(Constants.KEY_IMAGE, user.image)
                 preferenceManager.putString(Constants.KEY_ROSE_NAME, user.roleName)
+                preferenceManager.putString(Constants.KEY_PHONE, user.phone)
                 val intent = Intent(applicationContext, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 startActivity(intent)

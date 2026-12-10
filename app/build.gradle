@@ -6,6 +6,12 @@ plugins {
     id 'kotlin-kapt'
 }
 
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.newInputStream())
+}
+
 android {
     namespace 'com.example.canteen'
     compileSdk 34
@@ -19,6 +25,7 @@ android {
         multiDexEnabled true
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "String", "GEMINI_API_KEY", "\"${localProperties.getProperty("GEMINI_API_KEY", "")}\""
     }
 
     buildTypes {
@@ -32,6 +39,7 @@ android {
     buildFeatures {
         dataBinding true
         compose true
+        buildConfig true
     }
 
     compileOptions {
@@ -109,4 +117,7 @@ dependencies {
 
     // WebSocket
     implementation 'org.java-websocket:Java-WebSocket:1.5.3'
+
+    // Google Gemini AI Client
+    implementation 'com.google.ai.client.generativeai:generativeai:0.9.0'
 }

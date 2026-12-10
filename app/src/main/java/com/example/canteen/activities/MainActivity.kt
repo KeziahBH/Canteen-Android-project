@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity(), AnalyticsDelegate by AnalyticsDelegate
     private fun setListeners() {
         binding.smoothBottomBar.onItemSelected = {
 //            displayToast("Item $it selected")
-            //webSocketClientService.sendMsg("测试")
+            //webSocketClientService.sendMsg
         }
     }
 

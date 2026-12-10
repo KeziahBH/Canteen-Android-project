@@ -19,8 +19,10 @@ import com.example.canteen.activities.MainActivity
 import com.example.canteen.adapters.GoodsAdapter
 import com.example.canteen.databinding.FragmentSearchBinding
 import com.example.canteen.listeners.GoodsListener
+import com.example.canteen.models.Cart
 import com.example.canteen.models.Goods
 import com.example.canteen.utilities.*
+import com.example.canteen.viewmodels.CartViewModel
 import com.example.canteen.viewmodels.GoodsViewModel
 import java.util.*
 
@@ -28,6 +30,7 @@ class SearchFragment : Fragment(), GoodsListener {
 
     private lateinit var binding: FragmentSearchBinding
     private lateinit var goodsViewModel: GoodsViewModel
+    private lateinit var cartViewModel: CartViewModel
     private lateinit var goodsAdapter: GoodsAdapter
     private var goodsList: MutableList<Goods> = ArrayList()
 
@@ -37,6 +40,7 @@ class SearchFragment : Fragment(), GoodsListener {
     ): View? {
         (requireActivity() as MainActivity).binding.smoothBottomBar.notShow()
         goodsViewModel = ViewModelProvider(this)[GoodsViewModel::class.java]
+        cartViewModel = ViewModelProvider(this)[CartViewModel::class.java]
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_search, container, false)
         return binding.root
     }
@@ -101,6 +105,16 @@ class SearchFragment : Fragment(), GoodsListener {
             putParcelable("KEY_GOODS", goods)
             findNavController().navigate(R.id.goodsDetailsFragment, this)
         }
+    }
+
+    override fun onAddToCartClicked(goods: Goods) {
+        val userId = requireContext().getPreferenceManager().getString(Constants.KEY_USER_ID)
+        val goodsId = goods.id
+        if (userId.isNullOrBlank() || goodsId.isNullOrBlank()) {
+            "Please sign in first".showToast()
+            return
+        }
+        cartViewModel.insertCart(Cart(userId = userId, goodsId = goodsId, num = 1))
     }
 
 }

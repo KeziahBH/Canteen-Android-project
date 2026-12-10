@@ -4,4 +4,5 @@ import com.example.canteen.models.Goods
 
 interface GoodsListener {
     fun onGoodsClicked(goods: Goods)
+    fun onAddToCartClicked(goods: Goods) {}
 }

@@ -49,7 +49,7 @@ class SignUpActivity : AppCompatActivity() {
                 signUp()
             }
         }
-        //选择照片
+
         binding.layoutImage.setOnClickListener {
             val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -69,7 +69,7 @@ class SignUpActivity : AppCompatActivity() {
             loading(false)
             if (it != null && -1 != it.code) {
                 preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN, true)
-                preferenceManager.putString(Constants.KEY_USER_ID, it.data)//来自注册成功user后端的id
+                preferenceManager.putString(Constants.KEY_USER_ID, it.data)
                 preferenceManager.putString(Constants.KEY_NAME, user.name)
                 preferenceManager.putString(Constants.KEY_EMAIL, user.email)
                 preferenceManager.putString(Constants.KEY_IMAGE, user.image)
@@ -85,7 +85,7 @@ class SignUpActivity : AppCompatActivity() {
     }
 
     private val pickImage =
-        registerForActivityResult(StartActivityForResult()) { result: ActivityResult ->  //选择照片
+        registerForActivityResult(StartActivityForResult()) { result: ActivityResult ->
             if (result.resultCode == RESULT_OK) {
                 if (result.data != null) {
                     val uri = result.data!!.data
@@ -108,9 +108,9 @@ class SignUpActivity : AppCompatActivity() {
 //        registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) {
 //
 //        }
-//    getDocumentLauncher.launch(arrayOf("image/*","text/plain"))//选择照片
+//    getDocumentLauncher.launch(arrayOf("image/*","text/plain"))
 
-    private fun encodeImage(bitmap: Bitmap): String { //对位图进行修改大小 压缩和编码
+    private fun encodeImage(bitmap: Bitmap): String {
         val previewWidth = 150
         val previewHeight = bitmap.height * previewWidth / bitmap.width
         val previewBitmap = Bitmap.createScaledBitmap(bitmap, previewWidth, previewHeight, false)
@@ -120,7 +120,7 @@ class SignUpActivity : AppCompatActivity() {
         return Base64.encodeToString(bytes, Base64.DEFAULT)
     }
 
-    private fun isValidSignUpDetails(): Boolean { //验证输入的合法性
+    private fun isValidSignUpDetails(): Boolean {
         return if (binding.inputName.text.toString().trim().isEmpty()) {
             displayToast("Enter name")
             false

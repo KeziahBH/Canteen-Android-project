@@ -3,20 +3,15 @@ package com.example.canteen.respositories
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.example.canteen.models.Cart
-import com.example.canteen.models.Category
 import com.example.canteen.network.ApiClient
 import com.example.canteen.network.CartApiService
 import com.example.canteen.responses.BaseResponse
-import com.example.canteen.responses.GoodsResponse
-import com.example.canteen.responses.StatusCode
 import com.example.canteen.utilities.showToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import retrofit2.create
-import retrofit2.http.Body
 
 class CartRepository {
 
@@ -45,13 +40,17 @@ class CartRepository {
         return _cartListLiveData
     }
 
+    fun setLocalCarts(carts: List<Cart>) {
+        _cartListLiveData.value = carts
+    }
+
     suspend fun insertCart(cart: Cart): BaseResponse<String>? {
         return withContext(Dispatchers.IO) {
             val result = cartApiService.insertCart(cart)
             if (result.isSuccessful) {
                 result.body()
             } else {
-                val errorMessage = "出错了，状态码：${result.code()},信息：${result.message()}"
+                val errorMessage = "Error ${result.code()}: ${result.message()}"
                 throw Exception(errorMessage)
             }
         }
@@ -63,7 +62,7 @@ class CartRepository {
             if (result.isSuccessful) {
                 result.body()
             } else {
-                val errorMessage = "出错了，状态码：${result.code()},信息：${result.message()}"
+                val errorMessage = "Error ${result.code()}: ${result.message()}"
                 throw Exception(errorMessage)
             }
         }
@@ -75,7 +74,7 @@ class CartRepository {
             if (result.isSuccessful) {
                 result.body()
             } else {
-                val errorMessage = "出错了，状态码：${result.code()},信息：${result.message()}"
+                val errorMessage = "Error ${result.code()}: ${result.message()}"
                 throw Exception(errorMessage)
             }
         }

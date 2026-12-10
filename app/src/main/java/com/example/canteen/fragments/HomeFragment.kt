@@ -37,6 +37,7 @@ import com.example.canteen.utilities.*
 import com.example.canteen.viewmodels.FileViewModel
 import com.example.canteen.viewmodels.GoodsViewModel
 import com.example.canteen.viewmodels.HomeViewModel
+import com.example.canteen.viewmodels.OrderViewModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayoutMediator
@@ -51,6 +52,7 @@ class HomeFragment : Fragment() {
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var goodsViewModel: GoodsViewModel
     private lateinit var fileViewModel: FileViewModel
+    private lateinit var orderViewModel: OrderViewModel
     private var goodsBottomSheetDialog: BottomSheetDialog? = null
     private lateinit var layoutGoodsBottomSheetBinding: LayoutGoodsBottomSheetBinding
     private var imageUploadPath = ""
@@ -63,6 +65,7 @@ class HomeFragment : Fragment() {
         homeViewModel = ViewModelProvider(this)[HomeViewModel::class.java]
         fileViewModel = ViewModelProvider(this)[FileViewModel::class.java]
         goodsViewModel = ViewModelProvider(this)[GoodsViewModel::class.java]
+        orderViewModel = ViewModelProvider(this)[OrderViewModel::class.java]
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
         return binding.root
     }
@@ -78,16 +81,34 @@ class HomeFragment : Fragment() {
         }
         setObservers()
         setListeners()
+        orderViewModel.getMessQueue()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::orderViewModel.isInitialized) {
+            orderViewModel.getMessQueue()
+        }
     }
 
     private fun setObservers() {
         fileViewModel.uploadImageInfo.observe(viewLifecycleOwner) {
             imageUploadPath = it
         }
+        orderViewModel.messQueueLiveData.observe(viewLifecycleOwner) { queue ->
+            if (queue != null) {
+                val active = queue.waitingCount + queue.preparingCount
+                val readyText = if (queue.nowServingTokens.isNotEmpty()) {
+                    " • Ready: ${queue.nowServingTokens.joinToString(", ")}"
+                } else ""
+                binding.textMessQueueStatus.text =
+                    "Mess Q: $active in queue (~${queue.estimatedWaitMinutes}m wait)$readyText"
+            }
+        }
         goodsViewModel.currentState.observe(viewLifecycleOwner) { uiState ->
             when (uiState) {
-                is UiState.IDLE -> layoutGoodsBottomSheetBinding.progressBar.notShow()
-                is UiState.LOADING -> layoutGoodsBottomSheetBinding.progressBar.show()
+                is UiState.IDLE -> if (::layoutGoodsBottomSheetBinding.isInitialized) layoutGoodsBottomSheetBinding.progressBar.notShow()
+                is UiState.LOADING -> if (::layoutGoodsBottomSheetBinding.isInitialized) layoutGoodsBottomSheetBinding.progressBar.show()
                 is UiState.ERROR -> uiState.message.showToast()
 
             }
@@ -153,7 +174,60 @@ class HomeFragment : Fragment() {
                 requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
             }
         }
+        binding.fabGeminiChat.setOnClickListener {
+            showGeminiChatDialog()
+        }
+        binding.layoutMessQueueBanner.setOnClickListener {
+            findNavController().navigate(R.id.ordersFragment)
+        }
 
+    }
+
+    private fun showGeminiChatDialog() {
+        val builder = android.app.AlertDialog.Builder(requireContext())
+        val inflater = layoutInflater
+        val dialogView = inflater.inflate(R.layout.layout_gemini_chat_dialog, null)
+        builder.setView(dialogView)
+        val dialog = builder.create()
+        if (dialog.window != null) {
+            dialog.window!!.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0))
+        }
+
+        val inputMessage = dialogView.findViewById<android.widget.EditText>(R.id.inputMessage)
+        val textResponse = dialogView.findViewById<android.widget.TextView>(R.id.textResponse)
+        val scrollChat = dialogView.findViewById<android.widget.ScrollView>(R.id.scrollChat)
+        val btnSend = dialogView.findViewById<android.widget.Button>(R.id.btnSend)
+        val progressBar = dialogView.findViewById<android.widget.ProgressBar>(R.id.progressBar)
+
+        val chatHistory = StringBuilder(
+            "Assistant: Hello! I am your Gemini Canteen AI Assistant. Ask me about today's menu, prices (₹), stock, or the live Mess Queue!\n"
+        )
+        textResponse.text = chatHistory.toString()
+
+        val userId = preferenceManager.getString(Constants.KEY_USER_ID)
+
+        btnSend.setOnClickListener {
+            val query = inputMessage.text.toString().trim()
+            if (query.isNotEmpty()) {
+                inputMessage.setText("")
+                btnSend.isEnabled = false
+                progressBar.visibility = View.VISIBLE
+                chatHistory.append("\nYou: ").append(query).append("\n")
+                textResponse.text = "${chatHistory}Assistant: Thinking..."
+                scrollChat.post { scrollChat.fullScroll(View.FOCUS_DOWN) }
+
+                lifecycleScope.launch {
+                    val reply = GeminiChatHelper.sendMessage(query, userId = userId)
+                    progressBar.visibility = View.GONE
+                    btnSend.isEnabled = true
+                    chatHistory.append("Assistant: ").append(reply).append("\n")
+                    textResponse.text = chatHistory.toString()
+                    scrollChat.post { scrollChat.fullScroll(View.FOCUS_DOWN) }
+                }
+            }
+        }
+
+        dialog.show()
     }
 
     private fun showBottomSheetDialog() {//显示添加物品页面

@@ -16,7 +16,7 @@
     <string name="text_message_logout">Are you sure you want to log out?</string>
     <string name="canteen_profile">Canteen Warehouse Management System</string>
     <string name="home" translatable="false">Home</string>
-    <string name="orders" translatable="false">Orders</string>
+    <string name="orders" translatable="false">Mess Q</string>
     <string name="profile" translatable="false">Profile</string>
     <string name="favorites" translatable="false">Favorites</string>
     <!-- TODO: Remove or change this placeholder text -->

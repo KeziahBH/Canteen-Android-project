@@ -20,6 +20,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.example.canteen.R
 import com.example.canteen.activities.MainActivity
 import com.example.canteen.application.App
@@ -52,6 +53,7 @@ class GoodsDetailsFragment : Fragment() {
     private lateinit var layoutGoodsBottomSheetBinding: LayoutGoodsBottomSheetBinding
     private lateinit var categoryList: List<Category>
     private var categoryName: String = ""
+    private var selectedQty: Int = 1
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -70,8 +72,13 @@ class GoodsDetailsFragment : Fragment() {
         super.onActivityCreated(savedInstanceState)
         goodsDetails = arguments?.getParcelable<Goods>("KEY_GOODS")!!
         arguments?.getString("KEY_CATEGORY")?.let { categoryName = it }
-        categoryList = App.INSTANCE.categoryList!!
+        categoryList = App.INSTANCE.categoryList ?: emptyList()
         binding.goods = goodsDetails
+        val availableStock = goodsDetails.number.trim().toIntOrNull()
+        if (availableStock != null && availableStock <= 0) {
+            binding.buttonAddCarts.isEnabled = false
+            binding.buttonAddCarts.text = "Out of Stock"
+        }
         requireActivity().apply {
             WindowCompat.setDecorFitsSystemWindows(window, false)
             //设置专栏栏和导航栏的底色，透明
@@ -95,9 +102,15 @@ class GoodsDetailsFragment : Fragment() {
         }
         goodsViewModel.currentState.observe(viewLifecycleOwner) { uiState ->
             when (uiState) {
-                is UiState.IDLE -> layoutGoodsBottomSheetBinding.progressBar.notShow()
-                is UiState.LOADING -> layoutGoodsBottomSheetBinding.progressBar.show()
+                is UiState.IDLE -> if (::layoutGoodsBottomSheetBinding.isInitialized) layoutGoodsBottomSheetBinding.progressBar.notShow()
+                is UiState.LOADING -> if (::layoutGoodsBottomSheetBinding.isInitialized) layoutGoodsBottomSheetBinding.progressBar.show()
                 is UiState.ERROR -> uiState.message.showToast()
+            }
+        }
+        cartViewModel.cartFeedback.observe(viewLifecycleOwner) { feedback ->
+            if (feedback != null) {
+                feedback.second.showToast()
+                cartViewModel.clearFeedback()
             }
         }
     }
@@ -139,11 +152,34 @@ class GoodsDetailsFragment : Fragment() {
                     requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
                 }
             }//添加购物车
+            buttonQtyMinus.setOnClickListener {
+                if (selectedQty > 1) {
+                    selectedQty--
+                    textSelectedQty.text = selectedQty.toString()
+                }
+            }
+            buttonQtyPlus.setOnClickListener {
+                val maxStock = goodsDetails.number.trim().toIntOrNull() ?: 99
+                if (selectedQty < maxStock) {
+                    selectedQty++
+                    textSelectedQty.text = selectedQty.toString()
+                } else {
+                    "Only $maxStock available in stock".showToast()
+                }
+            }
             buttonAddCarts.setOnClickListener {
                 val userId =
-                    requireContext().getPreferenceManager().getString(Constants.KEY_USER_ID)!!
-                val cart = Cart(userId = userId, goodsId = goodsDetails.id!!, num = 1)
-                cartViewModel.insertCart(cart)
+                    requireContext().getPreferenceManager().getString(Constants.KEY_USER_ID)
+                val goodsId = goodsDetails.id
+                if (userId.isNullOrBlank() || goodsId.isNullOrBlank()) {
+                    "Please sign in first".showToast()
+                    return@setOnClickListener
+                }
+                val cart = Cart(userId = userId, goodsId = goodsId, num = selectedQty)
+                cartViewModel.insertCart(cart, showDefaultToast = false)
+            }
+            buttonGoToCart.setOnClickListener {
+                findNavController().navigate(R.id.cartFragment)
             }
         }
     }

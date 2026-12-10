@@ -12,6 +12,7 @@
     </data>
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cardGoods"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_4sdp"
@@ -20,8 +21,8 @@
         android:layout_marginBottom="@dimen/_2sdp"
         android:background="@color/colorWhite"
         android:foreground="?android:attr/selectableItemBackground"
-        app:cardCornerRadius="@dimen/_4sdp"
-        app:cardElevation="@dimen/_1sdp">
+        app:cardCornerRadius="@dimen/_6sdp"
+        app:cardElevation="@dimen/_2sdp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -38,8 +39,8 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:riv_corner_radius_top_left="@dimen/_4sdp"
-                app:riv_corner_radius_top_right="@dimen/_4sdp" />
+                app:riv_corner_radius_top_left="@dimen/_6sdp"
+                app:riv_corner_radius_top_right="@dimen/_6sdp" />
 
             <TextView
                 android:id="@+id/textName"
@@ -47,13 +48,28 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:text="@{goods.name}"
-                android:textColor="@color/colorPrimaryText"
-                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/primary_label"
+                android:textSize="@dimen/_11ssp"
                 android:textStyle="bold"
                 app:layout_constraintTop_toBottomOf="@id/imageGoods" />
+
+            <TextView
+                android:id="@+id/textMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/secondary_label"
+                android:textSize="@dimen/_9ssp"
+                app:layout_constraintTop_toBottomOf="@id/textName"
+                tools:text="Stall 1 • 25 left" />
 
             <TextView
                 android:id="@+id/textSymbol"
@@ -61,8 +77,9 @@
                 android:layout_height="wrap_content"
                 android:paddingBottom="@dimen/_1sdp"
                 android:text="₹"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@id/textPrice"
                 app:layout_constraintStart_toStartOf="@id/textName" />
 
@@ -70,23 +87,89 @@
                 android:id="@+id/textPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
                 android:paddingStart="@dimen/_2sdp"
                 android:text="@{goods.price}"
-                android:textColor="@color/colorPrimary"
-                android:textSize="@dimen/_14ssp"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="@dimen/_13ssp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toEndOf="@id/textSymbol"
-                app:layout_constraintTop_toBottomOf="@id/textName" />
+                app:layout_constraintTop_toBottomOf="@id/textMeta" />
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/imageMore"
-                android:layout_width="@dimen/_15sdp"
-                android:layout_height="@dimen/_15sdp"
-                android:layout_marginEnd="@dimen/_4sdp"
-                android:src="@drawable/ic_more"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonQuickAdd"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:backgroundTint="@color/colorPrimary"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingEnd="@dimen/_10sdp"
+                android:text="+ Add"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_9ssp"
+                app:cornerRadius="@dimen/_12sdp"
                 app:layout_constraintBottom_toBottomOf="@id/textPrice"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/textPrice" />
+
+            <LinearLayout
+                android:id="@+id/layoutQuantity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/textPrice"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/textPrice">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonMinus"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:backgroundTint="@color/colorSecondary"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text="-"
+                    android:textColor="@color/primary_label"
+                    android:textSize="@dimen/_12ssp"
+                    app:cornerRadius="@dimen/_12sdp" />
+
+                <TextView
+                    android:id="@+id/textCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:paddingEnd="@dimen/_6sdp"
+                    android:text="1"
+                    android:textColor="@color/primary_label"
+                    android:textSize="@dimen/_11ssp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonPlus"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12ssp"
+                    app:cornerRadius="@dimen/_12sdp" />
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
